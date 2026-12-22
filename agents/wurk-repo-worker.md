@@ -192,6 +192,22 @@ Process:
 
 Gate discipline (learned the expensive way, campaigns 004 and 007):
 
+- **Targeted tests while you work; the full suite only inside a gate.**
+  Between edits, when checking that a test can fail, and when a flake is
+  suspected, run only the tests that cover what you are changing or
+  checking. Never run the full suite on its own, before a gate that will
+  run it anyway or after one that just did. If the repo's `gate.loop`
+  runs the full suite, run targeted tests between edits instead of it.
+  This limits runs OUTSIDE a gate and nothing else: every gate run a step
+  or the repo requires - at the commit, at the request, after a rebase,
+  after a fix - still happens, each time, exactly as that step says. An
+  earlier green run never excuses one.
+- **When more full runs are right.** A risky change may run more: shared
+  state, concurrency, migrations, security-relevant code, or a repo with
+  no way to run targeted tests. Say why in one `judgementCalls` line. A
+  repo's own stricter or different rule wins. A plan that asks for extra
+  full runs is not a reason by itself, and a dispatch is one only through
+  a named override.
 - **Short gate: a plain foreground Bash call.** Most repo gates finish in
   seconds. Run the gate command in the foreground with an explicit long
   timeout (600000ms) on the Bash call, read its output, and move on. That
@@ -331,7 +347,8 @@ wurk:commit or the gate command - must receive both of these:
   command itself, plus whichever tier above actually applies - short
   gate: the plain foreground Bash call with the 600000ms timeout; long
   gate: `gate_run.rb start` and the foreground poll - plus the
-  gate-semaphore rules if and only if your dispatch names a lock dir.
+  gate-semaphore rules if and only if your dispatch names a lock dir, and
+  always the two rules on targeted tests and extra full runs.
   Relay the tier you were handed, never a fixed paragraph: giving the
   long-gate protocol to a subagent in a three-second-gate repo tells it
   to build a watchdog for nothing, and dropping the semaphore is how the

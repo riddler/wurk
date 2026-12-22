@@ -84,7 +84,9 @@ Automated Verification box (or from `--from-phase N`) through the last phase:
      of this conversation),
    - implement only this phase, following the plan's intent and the project's
      conventions,
-   - keep the project's loop gate (`gate.loop`) green while iterating,
+   - keep the project's loop gate (`gate.loop`) green while iterating; where
+     that gate runs the full suite, run only the tests that cover the change
+     between edits instead,
    - check off this phase's Automated Verification boxes once satisfied:
 
      ```bash

@@ -28,7 +28,8 @@ wurk:commit or the gate command - must receive both of these:
   command itself, plus whichever tier above actually applies - short
   gate: the plain foreground Bash call with the 600000ms timeout; long
   gate: `gate_run.rb start` and the foreground poll - plus the
-  gate-semaphore rules if and only if your dispatch names a lock dir.
+  gate-semaphore rules if and only if your dispatch names a lock dir, and
+  always the two rules on targeted tests and extra full runs.
   Relay the tier you were handed, never a fixed paragraph: giving the
   long-gate protocol to a subagent in a three-second-gate repo tells it
   to build a watchdog for nothing, and dropping the semaphore is how the
