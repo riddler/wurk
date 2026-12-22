@@ -375,17 +375,19 @@ class BuildAgentsShippedTest < Minitest::Test
     assert_match(/A result that is\s+complete and names a request MUST carry a `head_sha` entry/, text)
   end
 
-  # sabotage: delete the targeted-tests rule, its required-gates sentence or
-  # its exceptions from agents/blocks/gate-discipline.md, or the relay line
-  # from agents/blocks/consent-relay.md, and rebuild -> red. The limit is on
-  # full runs outside a gate; without the required-gates sentence it could
-  # be read as permission to skip a re-gate.
+  # sabotage: delete the targeted-tests rule, its required-gates sentence, its
+  # gate.loop sentence or its exceptions from
+  # agents/blocks/gate-discipline.md, or the relay line from
+  # agents/blocks/consent-relay.md, and rebuild -> red. The limit is on full
+  # runs outside a gate; without the required-gates sentence it could be
+  # read as permission to skip a re-gate.
   def test_repo_worker_limits_full_runs_to_the_gates
     text = File.read(File.join(AGENTS_DIR, "wurk-repo-worker.md"))
     assert_includes text, "**Targeted tests while you work; the full suite only inside a gate.**"
     assert_match(/every gate run a step\s+or the repo requires - at the commit, at the request, after a rebase,\s+after a fix - still happens, each time/, text)
     assert_match(/An\s+earlier green run never excuses one\./, text)
-    assert_match(/A risky change may run more:.*?Say why in one `judgementCalls` line\. A\s+repo's own stricter or different rule wins\./m, text)
+    assert_match(/If the repo's `gate\.loop`\s+runs the full suite, run targeted tests between edits instead of it\./, text)
+    assert_match(/A risky change may run more:.*?Say why in one `judgementCalls` line\. A repo's own\s+stricter or different rule wins\./m, text)
     assert_match(/always the two rules on targeted tests and extra full runs/, text)
   end
 

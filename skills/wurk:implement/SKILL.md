@@ -86,7 +86,8 @@ Automated Verification box (or from `--from-phase N`) through the last phase:
      conventions,
    - keep the project's loop gate (`gate.loop`) green while iterating; where
      that gate runs the full suite, run only the tests that cover the change
-     between edits instead,
+     between edits instead (more for a risky change or where the repo's own
+     rule says so, reporting why),
    - check off this phase's Automated Verification boxes once satisfied:
 
      ```bash
@@ -210,7 +211,9 @@ Plans are carefully designed, but reality can be messy:
 - Verify the work makes sense in the broader codebase context
 - Update checkboxes in the plan as you complete sections
 - Keep the project's loop gate green between edits. Where that gate formats
-  code for you, do not run the formatter as a separate step.
+  code for you, do not run the formatter as a separate step. Where it runs
+  the full suite, run only the tests that cover the change between edits
+  instead; the full gate below is unchanged.
 
 When something doesn't match the plan, think about why and communicate
 clearly. The plan is the guide; your judgment matters too.

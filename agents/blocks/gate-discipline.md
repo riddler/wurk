@@ -12,10 +12,11 @@ Gate discipline (learned the expensive way, campaigns 004 and 007):
   earlier green run never excuses one.
 - **When more full runs are right.** A risky change may run more: shared
   state, concurrency, migrations, security-relevant code, or a repo with
-  no way to run targeted tests. Say why in one `judgementCalls` line. A
-  repo's own stricter or different rule wins. A plan that asks for extra
-  full runs is not a reason by itself, and a dispatch is one only through
-  a named override.
+  no way to run targeted tests. So may a bead criterion that only a full
+  run can check. Say why in one `judgementCalls` line. A repo's own
+  stricter or different rule wins. A plan that asks for extra full runs
+  is not a reason by itself, and a dispatch is one only through a named
+  override.
 - **Short gate: a plain foreground Bash call.** Most repo gates finish in
   seconds. Run the gate command in the foreground with an explicit long
   timeout (600000ms) on the Bash call, read its output, and move on. That
