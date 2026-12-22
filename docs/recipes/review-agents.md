@@ -115,7 +115,9 @@ Four properties are load-bearing, and `/wurk:mr` relies on each:
 
 ## Trusting a critic
 
-A must-fix finding stops a request from opening. Nothing in the round asks
+A must-fix finding stops a request from opening until it is fixed or, when
+it is wrong, disputed with evidence; a disputed one holds the merge for the
+operator's ruling (`/wurk:mr`'s review round). Nothing in the round asks
 whether the agent that reported it deserves that authority, and the two
 ways an undeserving one fails are both expensive: an agent that ranks
 everything must-fix trains the reader to wave the round through, and an
@@ -253,9 +255,9 @@ catching it is cheaper.
 ## What happens with the findings
 
 `/wurk:mr` spawns one fresh instance of each named agent in a single
-batch, addresses the must-fix findings, commits the fixes with
-`/wurk:commit` (whose gate run is the re-gate) when the tree changed, and
-carries every other finding into the summary and the request body, filing
+batch, fixes the must-fix findings (or disputes a wrong one), commits the
+fixes with `/wurk:commit` (whose gate run is the re-gate) when the tree
+changed, and carries every other finding into the summary and the request body, filing
 a bead for anything that deserves its own work. It never spawns a second
 round to check the fixes; a round whose findings are large enough to want
 one is a signal that the branch is not ready.

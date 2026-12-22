@@ -108,9 +108,17 @@ Process:
    consent quote and the gate protocol are for subagents that may write.
    Address the findings the reporting agent itself marks must-fix - their
    severity vocabulary, not yours, and an unranked finding is not a
-   blocker. Carry every other finding into the MR body and your result;
-   silently dropping one is worse than never running the round. Re-gate on
-   a mechanical test, never a feeling: capture `git rev-parse HEAD` and
+   blocker. Check each finding before acting on it: if it is right, fix
+   it. If a must-fix is wrong, you may dispute it with evidence someone
+   else can check - a file and line, a test, or a command and its output;
+   disagreement alone is not evidence. Record the finding, the evidence,
+   and that it is disputed in the MR body and in `openQuestions`; the MR
+   then waits for the operator's ruling and is not merged before it. This
+   covers review findings only, never a gate, a hook or guard, a landing
+   command, the consent, or a conductor's `[correction]`. Carry every
+   other finding into the MR body and your result; silently dropping one
+   is worse than never running the round. Re-gate on a mechanical test,
+   never a feeling: capture `git rev-parse HEAD` and
    `git status --porcelain` before the round and again after, and if either
    differs, commit the fixes with wurk:commit and treat its gate run as the
    re-gate. One round is the bound that keeps an MR step from becoming an
