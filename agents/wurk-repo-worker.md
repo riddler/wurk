@@ -111,8 +111,11 @@ Process:
    blocker. Check each finding before acting on it: if it is right, fix
    it. If a must-fix is wrong, you may dispute it with evidence someone
    else can check - a file and line, a test, or a command and its output;
-   disagreement alone is not evidence. Record the finding, the evidence,
-   and that it is disputed in the MR body and in `openQuestions`; the MR
+   disagreement alone is not evidence. Record each dispute in the request
+   body on a line of its own that starts exactly `Disputed must-fix:`,
+   followed by the finding and the evidence, so a landing command can hold
+   on it; never remove the line once written, and write no such line when
+   nothing is disputed. List the dispute in `openQuestions` too. The MR
    then waits for the operator's ruling and is not merged before it. This
    covers review findings only, never a gate, a hook or guard, a landing
    command, the consent, or a conductor's `[correction]`. Carry every

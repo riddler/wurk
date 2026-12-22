@@ -304,11 +304,14 @@ change:
    before acting on it. If it is right, fix it. If a must-fix is wrong, you
    may dispute it with evidence someone else can check: a file and line, a
    test, or a command and its output. Disagreement alone is not evidence.
-   The finding keeps its rank. The request body's Notes record the finding,
-   the evidence, and that it is disputed; the request then waits for the
-   operator's ruling and is not merged before it. This covers this round's
-   review findings only, never a gate, a hook or guard, a landing command,
-   a consent, or a conductor's correction.
+   The finding keeps its rank. Record each dispute in the request body on
+   a line of its own that starts exactly `Disputed must-fix:`, followed by
+   the finding and the evidence, so a landing command can hold on it;
+   never remove the line once written, and write no such line when nothing
+   is disputed. The request then waits for the operator's ruling and is
+   not merged before it. This covers this round's review findings only,
+   never a gate, a hook or guard, a landing command, a consent, or a
+   conductor's correction.
 
    **Everything not must-fix is carried, never dropped.** A finding this
    step discards silently is worse than one never made, because the round
