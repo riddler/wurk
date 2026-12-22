@@ -97,7 +97,9 @@ the tier the manifest supports (see `docs/gate-contract.md` in the wurk repo;
 `data.tier` says which one this run reached). **Fix everything it reports
 before proceeding.** While fixing, iterate with the `gate.loop` command
 directly - `gate.rb --profile loop` also works and sets `data.attested:
-false`, so an iteration run cannot be mistaken for the pre-commit bar.
+false`, so an iteration run cannot be mistaken for the pre-commit bar. Where
+`gate.loop` runs the full suite, iterate with the tests that cover the fix
+instead; the full gate still runs again before the commit.
 
 Do not proceed until the run is a full green - `data.attested: true` where
 the manifest names `gate.attest`; otherwise `ok: true` with `data.ran:
