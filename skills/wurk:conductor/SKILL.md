@@ -1439,7 +1439,9 @@ MR mode: where the operator's consent quotes a carve-out letting the
 conductor merge this campaign's requests, merge with the journaled
 merge method from Phase 0 and never with one the forge disallows;
 without such a carve-out the operator merges (the mode's default) and
-the conductor only verifies.
+the conductor only verifies. A request whose body records a disputed
+must-fix (`/wurk:mr`'s pre-request review round) waits for the operator's
+ruling on it, whatever the carve-out says.
 
 A conductor-run merge is three steps in this order, and the first two
 are not the merge:

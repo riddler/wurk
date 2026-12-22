@@ -1468,8 +1468,8 @@ the propose pass should look for.
 Scores SAVED review-agent output against a labeled fixture corpus, so a
 consumer can say whether one of its `mr.review_agents` has earned the
 authority `/wurk:mr` already gives a must-fix finding - the round does not
-open the request with one in it. The corpus layout, the meta fields, and
-the 0.8 precision/recall bar are documented once, in
+open the request with one in it unless it is disputed. The corpus layout,
+the meta fields, and the 0.8 precision/recall bar are documented once, in
 `docs/recipes/review-agents.md` ("Trusting a critic"); this section is the
 script contract.
 

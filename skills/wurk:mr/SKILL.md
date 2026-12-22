@@ -20,8 +20,9 @@ is that gate firing**: typing `/wurk:mr` is the user asking for the push in
 their own words, so this skill does not stop again to ask. That makes the
 checks in steps 1-6 load-bearing in a way they would not be if a human still
 read a summary before answering: a red gate, an unresolved rebase conflict,
-an unaddressed must-fix review finding, or a missing changelog entry has to
-catch a problem before step 7, because nothing catches it after.
+a must-fix review finding neither fixed nor disputed with evidence, or a
+missing changelog entry has to catch a problem before step 7, because
+nothing catches it after.
 
 **The bead is not closed here.** It stays in progress until the branch merges
 into the default branch. A request is a request, not an outcome.
@@ -299,6 +300,16 @@ change:
    re-rank a finding, and do not promote an unranked one: an agent that
    states no severity has not declared a blocker.
 
+   **A wrong must-fix may be disputed, with evidence.** Check each finding
+   before acting on it. If it is right, fix it. If a must-fix is wrong, you
+   may dispute it with evidence someone else can check: a file and line, a
+   test, or a command and its output. Disagreement alone is not evidence.
+   The finding keeps its rank. The request body's Notes record the finding,
+   the evidence, and that it is disputed; the request then waits for the
+   operator's ruling and is not merged before it. This covers this round's
+   review findings only, never a gate, a hook or guard, a landing command,
+   a consent, or a conductor's correction.
+
    **Everything not must-fix is carried, never dropped.** A finding this
    step discards silently is worse than one never made, because the round
    reported clean. Every non-must-fix finding goes into step 7's summary and
@@ -318,7 +329,7 @@ change:
    git status --porcelain
    ```
 
-   and run both again once the must-fix findings are addressed. If either
+   and run both again once every must-fix is fixed or disputed. If either
    output differs, the tree changed and step 4's attestation no longer
    describes what will merge: commit the fixes with `/wurk:commit`, whose
    own gate run is the re-gate, and refuse on red exactly as step 4 does. If
@@ -327,8 +338,9 @@ change:
    an addressed finding that is not in a commit is not in the request.
 
    Record for step 7 and step 10: the agents that ran, how many findings
-   each returned, how many were must-fix, how many were addressed, what was
-   deferred and why, and every agent that did not run.
+   each returned, how many were must-fix, how many were addressed, which
+   are disputed, what was deferred and why, and every agent that did not
+   run.
 
    **Count the round's findings by level (finding_severity; off unless the
    operator turned it on).** Write every finding the agents that ran
@@ -548,7 +560,8 @@ change:
    Gate:    full gate green
    Review:  <agent>, <agent> - M must-fix addressed, K deferred to the body
             (omit the line entirely when no review agents are declared;
-            name every agent that did not run, in the same line)
+            name every agent that did not run, and every disputed must-fix
+            as waiting for the operator's ruling, in the same line)
    Bead:    <id> in progress, URL recorded, <beads pushed | not pushed,
             tracker is local-only | tracker push deferred to the orchestrator>
    Next:    merging is a human decision; the bead closes on merge, not here
